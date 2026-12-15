@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061625">
+<meta name="description" content="Explore 54 views of the Etihad Stadium, from the sculpture plaza to the Tunnel Club, in this independent 3D tour.">
+<title>Etihad Stadium · Stadium Atlas</title>
+<link rel="icon" href="crest.png">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="伊蒂哈德球场 · Etihad Stadium">
+<meta property="og:description" content="在曼城主场自由环顾，挑一件球衣，走过玻璃通道，站到中圈。90 秒双语 3D 导览。">
+<meta property="og:image" content="etihad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="etihad.jpg">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tour.css">
+<script defer src="places.js"></script>
+<script defer src="inflate.js"></script>
+<script defer src="ground.js"></script>
+<script defer src="tour.js"></script>
+
+</head>
+<body>
+<main id="viewport" aria-label="Etihad Stadium 3D">
+ <div id="preview"><img id="screen" alt="" src="views/0.webp" fetchpriority="high"><img id="poster" alt="伊蒂哈德球场 · Etihad Stadium" fetchpriority="high" src="views/0.webp"></div>
+ <canvas id="stage" aria-label="3D stadium view"></canvas>
+</main>
+<div id="tint"></div>
+<div id="busy" role="progressbar" aria-label="3D model"></div>
+<div id="hud">
+ <header>
+  <div class="brand" title="非官方球迷制作 · Independent fan tour"><img alt="Manchester City" src="crest.png"><div class="brandtxt"><b>MANCHESTER CITY</b><small>Stadium Tour</small></div></div>
+  <div class="actions">
+   <button id="mode" class="pill"><span>3D</span></button>
+   <button id="lang" class="round">EN</button>
+   <button id="focus" class="round"></button>
+  </div>
+ </header>
+ <div class="tools">
+  <button id="light"></button><button id="zoomIn"></button><button id="zoomOut"></button><button id="reset"></button>
+ </div>
+ <div id="help" class="gone"></div><button hidden id="detailCam" class="pill"></button>
+ <div id="fanline">非官方球迷导览<span>INDEPENDENT FAN TOUR</span></div><div id="bottom">
+  <div id="copy">
+   <div class="tag"><span id="count">01 / 26</span><i></i><span id="second">ETIHAD STADIUM</span></div>
+   <h1 id="heading">伊蒂哈德球场</h1>
+   <p id="explain">从东广场出发，穿过球员通道，走到球场中央。</p>
+  </div>
+  <div class="rail">
+   <div class="ruler"><div class="track"><div id="ticks"></div><div id="elapsed"></div></div><input type="range" id="seek" min="0" max="90" step=".05" value="0" aria-label="进度"></div>
+   <div class="clock"><span id="now">00:00</span><b>/</b>01:30</div>
+  </div>
+  <nav class="player">
+   <div class="paths"><button class="pill" id="map"></button><button class="pill" id="shirts"></button></div>
+   <div class="jump"><button id="prev"></button><button id="play"></button><button id="next"></button></div>
+   <div class="soundrow"><span id="hint"></span><button id="share" class="round" aria-label="分享"></button><button id="sound" class="round"></button></div>
+  </nav>
+ </div>
+</div>
+<button hidden id="focusout" class="round"></button>
+<div id="backdrop"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerH" aria-hidden="true" inert>
+ <div class="drawerheader"><div><div id="drawerK">ETIHAD STADIUM</div><h2 id="drawerH">导览地图</h2></div><button id="close" class="round"></button></div>
+ <nav class="tabList" id="tabs" role="tablist"></nav>
+ <div id="inside"><div id="plan"></div><p id="mapnote"></p><div id="list"></div><p id="detailnote"></p></div>
+</aside>
+<div id="notice" role="status"></div>
+<audio id="music" preload="none" playsinline></audio>
+<noscript><style>#hud,#viewport,#tint,#busy{display:none}html:has(body #hud),body:has(#hud),html,body{overflow:auto!important;height:auto} .textonly{padding:24px 5%;max-width:870px;margin:auto} .textonly img{width:100%;height:45dvh;object-fit:contain;background:#091e30} .textonly p{color:#cae3f7}</style><section class="textonly"><h1>伊蒂哈德球场 · Etihad Stadium</h1><p>启用 JavaScript 即可进入 3D 导览。Enable JavaScript for 3D.</p><h2>伊蒂哈德球场 · Etihad Stadium</h2><img loading="lazy" src="views/0.webp" alt="伊蒂哈德球场"><p>从东广场出发，穿过球员通道，走到球场中央。</p><h2>东看台入口 · East Reception</h2><img loading="lazy" src="views/1.webp" alt="东看台入口"><p>两座螺旋坡道之间，是东看台的玻璃门厅。</p><h2>孔帕尼 · Vincent Kompany</h2><img loading="lazy" src="views/2.webp" alt="孔帕尼"><p>孔帕尼张开双臂，队长袖标和球衣由钢片焊接而成。</p><h2>大卫·席尔瓦 · David Silva</h2><img loading="lazy" src="views/3.webp" alt="大卫·席尔瓦"><p>席尔瓦左脚踩球，重心落在右腿上。</p><h2>阿圭罗 · Sergio Agüero</h2><img loading="lazy" src="views/4.webp" alt="阿圭罗"><p>2012 年 5 月 13 日，阿圭罗在 93 分 20 秒打进夺冠一球。</p><h2>西侧传奇群雕 · Bell · Lee · Summerbee</h2><img loading="lazy" src="views/6.webp" alt="西侧传奇群雕"><p>从左到右，科林·贝尔、弗朗西斯·李和迈克·萨默比并肩向前。</p><h2>曼城博物馆 · Manchester City Museum</h2><img loading="lazy" src="views/7.webp" alt="曼城博物馆"><p>在梅德洛克广场的博物馆，重温曼城的夺冠历程。</p><h2>三冠王之夜 · The Treble  ·  2022/23</h2><img loading="lazy" src="views/8.webp" alt="三冠王之夜"><p>英超、足总杯、欧冠，三座奖杯属于同一个赛季。</p><h2>主队更衣室 · Home Dressing Room</h2><img loading="lazy" src="views/10.webp" alt="主队更衣室"><p>圆形更衣室里，球衣围绕着地面的曼城队徽。</p><h2>哈兰德 · 9 号 · Erling Haaland  ·  9</h2><img loading="lazy" src="views/12.webp" alt="哈兰德 · 9 号"><p>渐变天蓝主场球衣，白色英超印字。</p><h2>玻璃球员通道 · Players’ Tunnel</h2><img loading="lazy" src="views/14.webp" alt="玻璃球员通道"><p>穿过两侧的单向玻璃，前方就是球场。</p><h2>场边替补席 · The Dugouts</h2><img loading="lazy" src="views/16.webp" alt="场边替补席"><p>镜头回到西侧，深蓝色座椅一字排开。</p><h2>东看台 · East Stand</h2><img loading="lazy" src="views/17.webp" alt="东看台"><p>东看台的白色座椅，拼出巨大的 CITY。</p><h2>中圈开球点 · Centre Spot</h2><img loading="lazy" src="views/19.webp" alt="中圈开球点"><p>在球场正中心，沿中线望向球员通道。</p><h2>南看台 · South Stand</h2><img loading="lazy" src="views/20.webp" alt="南看台"><p>从草坪望向南端的三层看台。</p><h2>科林·贝尔看台 · Colin Bell Stand</h2><img loading="lazy" src="views/21.webp" alt="科林·贝尔看台"><p>西侧看台以曼城传奇中场科林·贝尔命名。</p><h2>瓜迪奥拉看台 · The Pep Guardiola Stand</h2><img loading="lazy" src="views/22.webp" alt="瓜迪奥拉看台"><p>扩建后的北看台以瓜迪奥拉命名，上层座席连成一片。</p><h2>伊蒂哈德球场 · Etihad Stadium</h2><img loading="lazy" src="views/25.webp" alt="伊蒂哈德球场"><p>夜幕下的曼彻斯特。打开地图，重访你喜欢的角落。</p></section></noscript>
+<dialog id="shareBox" aria-labelledby="sharingTitle">
+  <div class="shareHeading">
+    <div><div class="eyebrow">ETIHAD STADIUM</div><h2 id="sharingTitle">分享当前视角</h2></div>
+    <button id="dismiss" class="round" aria-label="关闭"></button>
+  </div>
+  <div class="ticket">
+    <img id="sharePreview" alt="">
+    <div class="shareInfo">
+      <strong id="ticketPlace"></strong>
+      <small id="ticketSubtitle"></small>
+      <div id="qrWrap"><canvas id="code" width="380" height="380" aria-label="QR code"></canvas></div>
+    </div>
+  </div>
+  <p id="linkHelp"></p>
+  <form id="shareForm" method="dialog">
+    <input id="shareURL" type="text" spellcheck="false" readonly aria-label="URL">
+    <div class="shareBtns">
+      <button type="button" id="copyLink" class="pill">复制链接</button>
+      <button type="button" id="shareNative" hidden class="pill">分享</button>
+    </div>
+    <small id="shareNotice" role="status" aria-live="polite"></small>
+  </form>
+</dialog>
+
+</body></html>
