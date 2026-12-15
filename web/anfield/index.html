@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080c12">
+<title>Anfield · Stadium Atlas</title>
+<meta name="description" content="Walk through the Anfield tunnel, stand in the Kop and explore 33 views in this independent 3D stadium tour.">
+<meta property="og:title" content="Anfield · Stadium Atlas">
+<meta property="og:type" content="website">
+<meta property="og:description" content="走过球员通道，从 Kop 看向球场。Explore Anfield in 3D on a one-minute, fan-made stadium tour.">
+<meta property="og:image" content="anfield.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="liverbird.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="anton.woff2">
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4a1.4 1.4 0 0 1 2.1-1.2L21 10.7a1.48 1.48 0 0 1 0 2.6L8.6 21.2A1.4 1.4 0 0 1 6.5 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.2 3.1a4.02 4.02 0 0 0 7.6 0L19 4l4 2.2-2.1 5-2.9-1v10.6H6V10.2l-2.9 1L1 6.2 5 4z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6.9 1.3L4.2 14a4.2 4.2 0 1 0 5.8 6l3.3-3.2M10.7 7.2l3.3-3.2a4.2 4.2 0 0 1 5.8 6l-2.9 2.7"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M2.8 6.8v5h5M3 11.5a9 9 0 1 1 3.1 7.2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-fs" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 26 24"><ellipse cx="13" cy="12" rx="11.5" ry="5"/><path d="M13 3v18"/></symbol>
+</defs></svg>
+<main id="app">
+ <div id="world">
+  <div id="poster"><img id="still" src="views/13.webp" alt="从安菲尔德路看台望向 Kop 看台的三维画面" fetchpriority="high"></div>
+  <canvas id="stage" aria-label="安菲尔德 3D 球场，可拖动、缩放和切换机位" tabindex="0"></canvas>
+ </div>
+ <div class="vignette"></div>
+ <header>
+  <h1><img src="liverbird.svg" height="62" width="35" alt=""><span><b>ANFIELD</b><small id="brand">安菲尔德 · 3D 导览</small></span></h1>
+  <div class="top">
+   <button id="lang" class="round">EN</button>
+   <button id="switch" class="pill"><svg><use href="#i-shirt"/></svg><span>球衣</span></button>
+   <button id="watch" class="pill primary"><svg><use href="#i-play"/></svg><span>播放导览</span></button>
+  </div>
+ </header>
+ <div id="loading" role="status"><span id="loadText">正在载入 3D 球场</span><strong id="percent">0%</strong><i><b></b></i></div>
+ <div class="tools">
+  <button class="round" id="plus"><svg><use href="#i-plus"/></svg></button>
+  <button class="round" id="minus"><svg><use href="#i-minus"/></svg></button>
+  <button class="round" id="reset"><svg><use href="#i-reset"/></svg></button>
+  <button class="round" id="full"><svg><use href="#i-fs"/></svg></button>
+ </div>
+ <footer>
+  <div class="details">
+   <div class="info" aria-live="polite">
+    <div class="kicker"><span id="tag">ANFIELD ROAD UPPER</span></div>
+    <h2 id="name">安菲尔德路看台上层</h2>
+    <p id="fact">从球门后方望去，正对面就是 Kop 看台。</p>
+   </div>
+   <div class="place">
+    <svg id="map" viewBox="0 0 124 102" aria-hidden="true" fill="none">
+     <g stroke="#fff" stroke-width="1.25" stroke-opacity=".72" fill="#fff" fill-opacity=".10">
+      <path id="road" d="M11 8h102l-12 14H23z"/>
+      <path id="kop" d="M11 94h102l-12-14H23z"/>
+      <path id="main" d="M8 11v80l13-13V24z"/>
+      <path id="sir" d="M116 11v80l-13-13V24z"/>
+     </g>
+     <g stroke="white" stroke-opacity=".66" transform="translate(32 27)"><path d="M0 0h60v48H0zM0 24h60M17 0v9h26V0M17 48v-9h26v9"/><circle cx="30" cy="24" r="6"/></g>
+     <g id="pin" transform="translate(62 14)"><circle r="8" fill="#ff3045" fill-opacity=".3"/><circle r="4" fill="#ff203d" stroke="#fff" stroke-width="1.7"/></g>
+    </svg>
+   </div>
+  </div>
+  <div id="scrub">
+   <button class="flat" id="toggle"><svg><use href="#i-pause"/></svg></button>
+   <span id="clock">0:00</span><input id="seek" type="range" min="0" max="60" value="0" step="0.01" aria-label="导览进度"><span>1:00</span>
+   <button class="flat" id="mute"><svg><use href="#i-sound"/></svg></button>
+   <button class="flat" id="exit"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="navrow">
+   <button id="catalog" class="pill"><svg><use href="#i-grid"/></svg><span>全部机位</span></button>
+   <button id="prev" class="flat"><svg><use href="#i-prev"/></svg></button>
+   <nav id="rail" aria-label="机位预览"></nav>
+   <button id="next" class="flat"><svg><use href="#i-next"/></svg></button>
+   <button id="share" class="round"><svg><use href="#i-link"/></svg></button>
+  </div>
+  <div class="subrow">
+   <span class="count" id="count"></span>
+   <span id="hint"></span>
+   <span id="credit">球迷制作 · 三维重建</span>
+  </div>
+ </footer>
+ <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+ <div class="drawerhead">
+  <div class="drawertop"><h2 id="drawer-title">探索安菲尔德</h2><button class="round" id="dismiss"><svg><use href="#i-close"/></svg></button></div>
+  <div class="tabs"><button id="viewsTab">球场</button><button id="kitsTab">球衣</button></div>
+ </div>
+ <div class="scroll"><div id="cards"></div></div>
+ <div id="about">球迷制作的三维重建，部分细节经简化处理。</div>
+</dialog>
+<dialog id="linkDialog"><div class="drawertop"><h2 id="sharetitle">分享此机位</h2><button class="round" id="dismissShare"><svg><use href="#i-close"/></svg></button></div><input id="linkText" readonly></dialog>
+<audio id="audio" preload="none" src="ambience.m4a" playsinline></audio>
+<noscript><p>请启用 JavaScript 以进入球场。Enable JavaScript to explore the stadium.</p></noscript>
+</body></html>
