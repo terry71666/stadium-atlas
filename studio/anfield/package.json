@@ -1,0 +1,14 @@
+{
+  "name": "stadium-atlas-anfield",
+  "private": true,
+  "scripts": {
+    "build": "node bundle.cjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
