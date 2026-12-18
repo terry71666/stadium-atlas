@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Two football stadiums modelled with 6.3 Astra. Explore 87 views of Anfield and the Etihad in 3D.">
-<meta http-equiv="refresh" content="0; url=web/">
-<title>Stadium Atlas · Anfield &amp; the Etihad</title>
+<meta name="theme-color" content="#090f14">
+<meta name="description" content="Explore Anfield, the Etihad, Stamford Bridge and Old Trafford in four interactive 3D football stadium tours built with 6.3 Astra.">
+<meta property="og:image" content="web/cover.jpg">
+<title>Stadium Atlas 2.0 · Four interactive football stadium tours</title>
+<script>
+  const atlas = new URL('web/', location.href)
+  atlas.search = location.search
+  atlas.hash = location.hash
+  location.replace(atlas.href)
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=web/"></noscript>
 </head>
 <body style="background:#090f14;color:white;font-family:system-ui;text-align:center;padding:8vh 1.5rem">
-<a href="web/" style="color:#dcff80"><img src="web/cover.jpg" alt="Stadium Atlas" style="display:block;width:min(100%,880px);margin:0 auto 1em">Explore Anfield and the Etihad</a>
+<a href="web/" style="color:#dcff80"><img src="web/cover.jpg" alt="Stadium Atlas 2.0" style="display:block;width:min(100%,880px);margin:0 auto 1em">Explore Anfield, the Etihad, Stamford Bridge and Old Trafford</a>
 </body>
 </html>

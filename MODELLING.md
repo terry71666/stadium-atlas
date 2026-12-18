@@ -1,15 +1,15 @@
 # From a seat row to a stadium
 
-Stadium Atlas is a fan-made modelling project built with **6.3 Astra**. The editable design lives in Python. The scripts describe dimensions, cross-sections, curves, seating blocks, surface finishes and camera positions. Running them produces geometry for a full-resolution glTF scene and a separate, lighter WebGL tour. The two projects use different geometry formats and share a metric, Z-up authoring convention.
+Stadium Atlas is a fan-made modelling project built with **6.3 Astra**. The editable design lives in Python. The scripts describe dimensions, cross-sections, curves, seating blocks, surface finishes and camera positions. Running them produces geometry for a full-resolution glTF scene and a separate, lighter WebGL tour. Each ground has its own builder. The Anfield and Etihad builders are in this repository. The Stamford Bridge and Old Trafford builders ship with their inputs in the [2.0 release](https://github.com/terry71666/stadium-atlas/releases/tag/v2.0.0).
 
 ## Pick your starting point
 
 | You want to… | Start here |
 | --- | --- |
 | Show the tour in class | Run `python atlas.py` and open [the local comparison](http://127.0.0.1:8000/). The site is self-contained. |
-| Make a still render | Import a [release GLB](https://github.com/terry71666/stadium-atlas/releases/tag/v1.0.0) and select one of its named cameras. |
+| Make a still render | Import a [release GLB](README.md#download-the-models) and select one of its named cameras. |
 | Change a seat row or customise the roof | Edit the relevant Python builder below, then rebuild the GLB. |
-| Adapt the interactive experience | Work in [the Anfield runtime source](studio/anfield/tour.js) or [the Etihad runtime](web/etihad/tour.js). |
+| Adapt the interactive experience | Work in [the Anfield runtime source](studio/anfield/tour.js), [the Etihad runtime](web/etihad/tour.js) or either new studio archive. |
 | Study the metal sculptures | Start with [the plate layout](studio/etihad/cast2/scutes.py) and [the foundry inputs](https://github.com/terry71666/stadium-atlas/releases/download/v1.0.0/etihad-foundry.zip). |
 
 ## Run the tours
@@ -30,6 +30,7 @@ The comparison page opens in English. Select **中文** to change language. Choo
 | Walk through the Anfield tunnel | [Anfield / tunnel](http://127.0.0.1:8000/anfield/#tunnel) |
 | Compare shirt prints | [Anfield / room](http://127.0.0.1:8000/anfield/#room) · [Etihad / room](http://127.0.0.1:8000/etihad/#dressing-room) |
 | Start at a sculpture in Chinese | [Etihad / Agüero](http://127.0.0.1:8000/etihad/#aguero?lang=zh) |
+| Compare the new tunnels | [Stamford Bridge](http://127.0.0.1:8000/stamford-bridge/#tunnel) · [Old Trafford](http://127.0.0.1:8000/old-trafford/#tunnel) |
 | Skip the 3D download | [Lightweight gallery](http://127.0.0.1:8000/?lite=1) |
 
 ## Open a model in Blender
@@ -39,7 +40,34 @@ The comparison page opens in English. Select **中文** to change language. Choo
 3. Select a camera in the Outliner, then use **View → Cameras → Set Active Object as Camera**. Use a portrait frame such as 1080 × 1920 to match the original camera aspect ratio.
 4. The Etihad file is dense. Hiding the two metal sculpture meshes while editing helps with navigation. Save your changes to a separate `.blend` file.
 
-## Rebuild from source
+## Rebuild Stamford Bridge or Old Trafford
+
+Choose the **studio** ZIP for your ground from [Release 2.0](https://github.com/terry71666/stadium-atlas/releases/tag/v2.0.0). Keep the directory structure when extracting. Each archive includes the Python builders, shaders, texture inputs, camera data, the web exporter and a README. The GLB packages are smaller scene downloads for direct editing. GitHub’s automatic source archive contains all four public tours and the two original builders.
+
+Start in the extracted studio package beside its README. The documented build uses Windows x64 and Python 3.13. Rendering requires a native OpenGL 3.3 driver.
+
+~~~powershell
+cd studio
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+For **Stamford Bridge**, run the two commands below. The 69 cameras cover the tour, shirt close-ups, architectural details and seat views.
+
+~~~powershell
+.\.venv\Scripts\python.exe build.py --use-atlas
+.\.venv\Scripts\python.exe export_mesh.py
+~~~
+
+For **Old Trafford**, run this command. The GLB carries 24 tour cameras and 24 shirt close-ups. The web viewer adds 12 detail views and 10 seat views.
+
+~~~powershell
+.\.venv\Scripts\python.exe make_tour.py model
+~~~
+
+The interiors are staged below the pitch. Use their named cameras to find them. The studio README explains how to generate the standalone tour, then use `export_site.py` to split it into static files. Keep the gallery packs, geometry, audio, textures and HTML together. The two web tours fetch the orientation they need. Serve `.bin` files as binary data.
+
+## Rebuild Anfield or the Etihad
 
 A Python virtual environment keeps the modelling libraries local. Choose one activation command for your platform.
 
@@ -123,8 +151,8 @@ The three steel studies consist of 28,025, 30,812 and 35,315 digital plates. Eac
 
 ## Reproduction notes
 
-The original builds used Python 3.13, NumPy 2.2.6, SciPy 1.17.1, Pillow 11.1.0, OpenCV headless 5.1.0.95 and mapbox-earcut 2.1.0. Different image encoders can compress the same pixels differently. Font availability can also change the outlines of raised letters. The bundled Anton typeface is a fallback.
+The Anfield and Etihad builds used Python 3.13, NumPy 2.2.6, SciPy 1.17.1, Pillow 11.1.0, OpenCV headless 5.1.0.95 and mapbox-earcut 2.1.0. Different image encoders can compress the same pixels differently. Font availability can also change the outlines of raised letters. The bundled Anton typeface is a fallback.
 
-Run `python atlas.py check anfield-glb.zip etihad-glb.zip etihad-foundry.zip` to check the original downloads in the current directory. The checker compares v1.0.0 files against fixed hashes. A locally modified export will have its own hash.
+Run `python atlas.py check anfield-glb.zip etihad-glb.zip etihad-foundry.zip` to check the original downloads in the current directory. For the new release, use `python atlas.py check stamford-bridge-glb.zip stamford-bridge-studio.zip old-trafford-glb.zip old-trafford-studio.zip`. The checker compares both editions against fixed SHA-256 digests. A locally modified export will have its own hash.
 
 The models are independent visual reconstructions. They are unsuitable for surveying, construction or venue navigation. Please read the [reuse terms](LICENSE.md) before sharing a derivative.
