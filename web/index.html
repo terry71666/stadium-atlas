@@ -3,142 +3,425 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#091016">
-<meta name="description" content="Step out of the tunnels at Anfield and the Etihad. Compare five pairs of views, then explore 87 camera positions in two interactive 3D stadium tours built with 6.3 Astra.">
+<meta name="theme-color" content="#090f14">
+<meta name="description" content="Compare five perspectives across Anfield, the Etihad, Stamford Bridge and Old Trafford. Step into 226 views in four interactive 3D football stadium tours built with 6.3 Astra.">
 <meta name="referrer" content="no-referrer">
-<title>Stadium Atlas — Anfield &amp; the Etihad</title>
+<meta property="og:image" content="cover.jpg">
+<title>Stadium Atlas 2.0 · Anfield, Etihad Stadium, Stamford Bridge &amp; Old Trafford</title>
+<link rel="preload" href="anfield/anton.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Anton;src:url(anfield/anton.woff2) format('woff2');font-display:swap}
-*{box-sizing:border-box}body{margin:0;color:#f8faf8;background:#090f14;font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}
-body,main{min-height:100svh}main{max-width:1940px;margin:auto;display:flex;flex-direction:column;justify-content:center}
-button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
-:where(a,button):focus-visible{outline:3px solid #dcff83;outline-offset:-4px}
-.pitch{fill:none;stroke:currentColor;stroke-width:1.9;vertical-align:middle;margin-right:12px;width:44px;height:32px;color:#d8ff71}
-header,footer,.compare,nav,.caption,.title,.ground{display:flex;align-items:center}header,footer,.compare,.caption{justify-content:space-between}
-header,footer,.compare{padding:0 4.3%}
-header{min-height:70px;border-bottom:1px solid #25303a}
-header b,.serial,.city,.compare h2,footer,.project{font:600 12px/1.4 "Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
-header b{display:flex;align-items:center}
-header button{border:1px solid #4d575e;border-radius:20px;padding:7px 15px;font-size:13px}
-header button:hover{background:#fff;color:#10171e}
-.pair{display:grid;position:relative;isolation:isolate;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;background:#090f14}
-.card{display:flex;flex-direction:column;position:relative;justify-content:flex-end;isolation:isolate;min-height:456px;height:min(68svh,56vw);overflow:hidden;padding:0 8.6% 6.1%}
-.card+.card{border-left:1px solid #ffffff4d}
-.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card:hover img,.card:focus-visible img{transform:scale(1.045)}
-.card:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#040c16d9 0,#020b165c 24%,#0207180a 45%,#0813200d 58%,#040a13e0 100%)}
-.title{position:absolute;top:6.4%;width:100%;z-index:2;flex-direction:column;pointer-events:none;text-align:center}
-h1,h2,p{margin:0}
-h1{font:normal clamp(64px,8.4vw,155px)/1.14 Anton,Impact,sans-serif;letter-spacing:-.021em;text-transform:uppercase;text-shadow:0 4px 38px #04091644}
-.project{letter-spacing:.2em;color:#dcff80;margin-bottom:9px}
-.project b{font-weight:800}
-.city{display:block;font-size:clamp(11px,.96vw,17px);letter-spacing:.12em;color:#fff}
-.city:before{content:'';display:inline-block;width:.62em;height:.62em;border-radius:100%;background:var(--color);margin-right:10px;vertical-align:.04em}
-.ground{font:normal clamp(38px,4.65vw,82px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.006em;margin-top:.1em}
-.jump{width:clamp(42px,4.7vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff91;display:grid;place-items:center;font-size:clamp(24px,2.8vw,46px);transition:background .24s,color .24s}
-.card:hover .jump,.card:focus-visible .jump{background:#dcff80;border-color:#dcff80;color:#071119}
-.caption{gap:7px;align-items:end}
-.compare{min-height:82px;border-bottom:1px solid #25303a;gap:18px}
-.compare h2{color:#a7b5bd}
-nav{gap:6px;flex-wrap:wrap;justify-content:center}
-nav button{white-space:nowrap;min-height:42px;border-radius:28px;padding:0 19px;font-size:14px;border:1px solid transparent}
-nav button:hover{border-color:#66747e}
-nav button[aria-pressed=true]{background:#defd87;color:#0b141d;font-weight:bold}
-footer{padding-top:18px;padding-bottom:18px;color:#9ca9b4;gap:14px;line-height:1.6;letter-spacing:.025em;text-transform:none;font-size:12px}
-footer a{color:#f7f8fa;border-bottom:1px solid #84929e;white-space:nowrap}
-.notice{height:1px;width:1px;padding:0;overflow:hidden;position:absolute;clip-path:inset(50%)}
-html:lang(zh) .ground{font-family:'Microsoft YaHei',sans-serif;font-weight:800;letter-spacing:-.04em}
-@media(max-width:930px){.compare{flex-direction:column;padding:20px 12px;gap:11px}nav button{padding:0 13px}.card{height:54svh;min-height:380px}.project{font-size:10px}footer{font-size:11px}.serial{display:none}}
-@media(max-width:650px){
-main{justify-content:start}header{min-height:56px}header b{font-size:10px}.pitch{width:30px;margin-right:9px}
-.pair{display:flex;flex-direction:column}.title{position:relative;top:auto;align-items:flex-start;padding:15px 5% 12px}
-h1{font-size:clamp(44px,11vw,62px)}.project{font-size:9px;margin-bottom:5px}
-.card{padding:0 5% 15px;height:clamp(184px,28.6svh,330px);min-height:0}.card+.card{border:0;border-top:1px solid #ffffff47}
-.card:after{background:linear-gradient(170deg,#03102000 24%,#050c140d 49%,#030b16ea 100%)}
-.caption{align-items:end}.ground{font-size:clamp(29px,7.45vw,37px)}.city{font-size:10px}.jump{width:39px;font-size:22px}
-.compare{padding:15px 3% 12px;gap:9px}.compare h2{font-size:10px;letter-spacing:.085em}nav{gap:4px}
-nav button{font-size:12px;min-height:38px;padding:0 9px}footer{font:11px/1.5 Arial,sans-serif;padding:15px 5%;align-items:start;flex-wrap:wrap;gap:6px}
+:root{
+  color-scheme:dark;
+  --lime:#dcff80;
+  --paper:#fbfaf4;
+  --muted:#abbac5;
+  --line:#31404a;
+  --gutter:clamp(18px,3vw,56px);
+  --gap:clamp(8px,.8vw,16px);
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}
+html{background:#090f14;color:var(--paper);font:16px Arial,Helvetica,"PingFang SC","Microsoft YaHei",sans-serif}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(a,button):focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+svg{display:block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+main{
+  max-width:1920px;
+  min-height:100vh;
+  min-height:100svh;
+  margin:auto;
+  padding:max(10px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+header,.brand,.tools,.toggle,.compare,nav,nav button,footer,.tip,.metrics,.city,.jump{display:flex;align-items:center}
+header,.compare,footer{justify-content:space-between}
+header{padding:clamp(8px,2vh,24px) 0 clamp(18px,3vh,34px);border-bottom:1px solid var(--line)}
+.brand{gap:clamp(9px,1.1vw,20px)}
+.pitch{color:var(--lime);height:clamp(32px,3.6vw,58px);width:auto;stroke-width:2.2}
+h1,.ground{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase}
+h1{font-size:clamp(2.25rem,4.3vw,4.5rem);line-height:1.13;letter-spacing:-.025em}
+.version{align-self:flex-start;margin-top:.17rem;letter-spacing:.035em;font-size:clamp(.65rem,.88vw,.875rem);font-weight:800;padding:.23em .42em;border-radius:4px;color:var(--lime);border:1px solid currentColor}
+.tools{gap:10px}
+.toggle{border:1px solid var(--line);border-radius:7px;gap:8px;justify-content:center;min-height:44px;padding:0 14px;font-size:.875rem;font-weight:700}
+.toggle svg{color:var(--lime)}
+.toggle[aria-pressed=true]{border-color:var(--lime)}
+#language{min-width:84px}
+#lite .live,#lite[aria-pressed=true] .still{display:none}
+#lite[aria-pressed=true] .live{display:block}
+.compare{gap:16px;padding:clamp(16px,2.6vh,30px) 0}
+h2{font-size:clamp(1.1rem,1.6vw,1.65rem);letter-spacing:-.025em;line-height:1.22}
+h2 span{color:var(--muted);font-weight:400}
+nav{gap:4px}
+nav button{gap:8px;justify-content:center;min-height:45px;padding:0 clamp(10px,1.15vw,24px);border-radius:7px;color:#c6d1d7;font-size:clamp(.875rem,1vw,1rem);font-weight:600}
+nav button[aria-pressed=true]{color:#12200d;background:var(--lime)}
+.pair{
+  flex:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--gap);
+  min-height:clamp(340px,34vw,540px);
+  max-height:min(58vw,1040px);
+  touch-action:pan-y pinch-zoom;
+}
+.card{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  overflow:hidden;
+  border-radius:10px;
+  background:#17232c;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+  --inset:clamp(13px,1.55vw,30px);
+}
+.card img,.card::before,.card::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card img{object-fit:cover;z-index:-2;object-position:center center}
+.card::before,.card::after{content:""}
+.card::before{z-index:-1;background:linear-gradient(180deg,#02080f48,transparent 19%,transparent 50%,#0309104d 64%,#030910e3 91%,#030910fa)}
+.card::after{border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff26}
+.jump,.new{position:absolute;top:var(--inset)}
+.jump{right:var(--inset);justify-content:center;width:38px;height:38px;border-radius:50%;background:#0a111bc9;color:white;border:1px solid #ffffff61}
+.new{left:var(--inset);border-radius:4px;padding:6px 9px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;background:var(--lime);color:#13200f}
+.caption{padding:0 var(--inset) calc(var(--inset) + 3px);width:100%;text-shadow:0 2px 10px #0009}
+.city{gap:8px;line-height:1.25;font-weight:700;font-size:clamp(.67rem,.84vw,.875rem);text-transform:uppercase;letter-spacing:.1em}
+.city::before{content:"";width:1.15em;height:.72em;background:var(--color);border-radius:1px;transform:skewX(-14deg)}
+.ground{display:block;margin:.19em 0 .31em;line-height:1.15;font-size:min(2.85vw,3.4rem);letter-spacing:-.02em}
+.metrics{color:#d3dee4;font-size:clamp(.79rem,.95vw,1rem);gap:.65em;font-variant-numeric:tabular-nums}
+.metrics span+span::before{content:"";display:inline-block;vertical-align:middle;width:3px;height:3px;border-radius:50%;background:currentColor;margin-right:.65em}
+footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.855rem;color:var(--muted);line-height:1.4}
+.tip{gap:9px;color:#ecf0f2;font-size:.91rem}
+.tip svg{color:var(--lime)}
+.touch{display:none}
+:lang(zh) .ground{font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.03em;font-weight:800;margin:.29em 0 .37em}
+:lang(zh) .city{letter-spacing:.04em}
+@media(hover:hover){
+  .toggle:hover,nav button[aria-pressed=false]:hover{background:#1b2730;color:white}
+  .card:hover .jump,.card:focus-visible .jump{color:#0b1109;background:var(--lime);border-color:var(--lime)}
+  .card:hover::after{box-shadow:inset 0 0 0 2px var(--lime)}
+  .card:hover img{transform:scale(1.045)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .card img{transition:transform .55s cubic-bezier(.2,.68,.24,1)}
+  .card::after,.jump,.toggle,nav button{transition:background-color .17s,color .17s,box-shadow .17s}
+}
+@media(any-pointer:coarse){.touch{display:flex}.desktop{display:none}}
+@media(max-width:990px){
+  header{padding:12px 0 20px}
+  .compare{flex-direction:column;align-items:stretch;gap:14px;padding:16px 0}
+  h2{text-align:center}
+  nav{justify-content:center}
+  nav button{padding:0 14px}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;min-height:510px;max-height:1320px}
+  .ground{font-size:5vw}
+  .card{--inset:18px}
+  .city{font-size:.77rem}
+  footer{flex-direction:column;text-align:center;gap:8px}
+}
+@media(max-width:670px){
+  :root{--gutter:clamp(10px,3.1vw,20px);--gap:7px}
+  .brand{gap:7px}
+  .pitch{height:clamp(21px,5.8vw,30px)}
+  h1{font-size:clamp(1.45rem,6.8vw,2.25rem)}
+  .version{font-size:.57rem;margin-top:.03rem}
+  .tools{gap:6px}
+  .toggle{min-height:42px;padding:0 10px;font-size:.79rem;gap:6px}
+  #language{min-width:48px}
+  #language svg{display:none}
+  .compare{padding:11px 0;gap:10px}
+  header{padding:2px 0 11px}
+  h2{font-size:.95rem}
+  nav{gap:2px}
+  nav button{flex-direction:column;flex:auto;min-width:16%;padding:6px 3px;gap:5px;font-size:clamp(.66rem,2.85vw,.82rem);min-height:53px}
+  nav button svg{width:19px;height:19px}
+  .card{border-radius:7px;--inset:clamp(10px,3vw,16px)}
+  .jump{width:29px;height:29px}
+  .jump svg{width:17px;height:17px}
+  .new{letter-spacing:.055em;font-size:.59rem;padding:4px 6px}
+  .city{font-size:clamp(.575rem,2.55vw,.78rem);letter-spacing:.05em;gap:.52em}
+  .ground{font-size:5.65vw;margin:.21em 0 .32em}
+  .metrics{font-size:clamp(.655rem,2.75vw,.8rem)}
+  .pair{min-height:clamp(368px,53svh,535px);max-height:150vw}
+  footer{padding:12px 0 0;gap:6px;font-size:.67rem}
+  .tip{font-size:.8rem;gap:6px}
+  .tip svg{width:18px;height:18px}
+}
+@media(max-width:480px){
+  #lite{min-width:44px}
+  #lite span{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+  #lite[aria-pressed=true]{background:#203023}
+}
+@media(max-width:365px),(max-height:650px) and (orientation:portrait){
+  main{padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .compare{padding:6px 0;gap:6px}
+  header{padding:0 0 5px}
+  .pair{min-height:340px}
+  .card{--inset:9px}
+  .caption{padding-bottom:10px}
+  footer{gap:4px;padding-top:8px;font-size:.62rem}
+  .tip{font-size:.74rem}
+}
+@media(max-height:550px) and (orientation:landscape){
+  :root{--gutter:12px;--gap:6px}
+  main{padding-top:4px;padding-bottom:6px}
+  header{padding:0 0 4px}
+  .pitch{height:23px}
+  h1{font-size:1.47rem}
+  h2{display:none}
+  .compare{padding:5px 0}
+  nav{width:100%}
+  nav button{flex-direction:row;gap:6px;padding:0 8px;font-size:.75rem;min-height:39px}
+  .pair{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;min-height:190px}
+  .card{--inset:9px}
+  .jump{width:28px;height:28px}
+  .new{padding:4px 5px;font-size:.57rem}
+  .ground{font-size:2.65vw}
+  .city{font-size:min(.58rem,1.48vw);letter-spacing:.025em;gap:5px}
+  .metrics{font-size:.64rem}
+  footer{flex-direction:row;padding:6px 0 0;font-size:.62rem}
+  .tip{font-size:.68rem;gap:5px}
+}
 </style>
+
 </head>
-<body><main>
-<header>
-<b><svg aria-hidden="true" class="pitch" viewBox="0 0 48 32"><rect x="1" y="1" width="46" height="30" rx="2"/><path d="M24 1v30M1 8h8v16H1M47 8h-8v16h8"/><circle cx="24" cy="16" r="6"/></svg><span data-zh="英格兰 · 球场导览">England / Stadium Tours</span></b>
-<span class="serial" data-zh="两座球场 · 87 个机位 · 交互式 3D">2 grounds &nbsp; / &nbsp; 87 views &nbsp; / &nbsp; Interactive 3D</span>
-<button id="language" aria-label="切换到中文">中文</button>
-</header>
-<section class="pair" aria-label="Stadium tours">
-<div class="title"><div class="project" data-zh="使用 6.3 Astra 建模">Modelled with <b>6.3 Astra</b></div><h1>Stadium Atlas</h1></div>
-<a class="card" style="--color:#ff465b" href="anfield/#tunnel">
-<img src="anfield/views/7.webp" alt="" fetchpriority="high">
-<div class="caption"><div><span class="city" data-zh="利物浦 · 33 个机位">Liverpool &nbsp; / &nbsp; 33 views</span><span class="ground" data-zh="安菲尔德">Anfield</span></div><span class="jump" aria-hidden="true">↗</span></div>
-</a>
-<a class="card" style="--color:#73d4ff" href="etihad/#tunnel?lang=en">
-<img src="etihad/views/14.webp" alt="" fetchpriority="high">
-<div class="caption"><div><span class="city" data-zh="曼彻斯特 · 54 个机位">Manchester &nbsp; / &nbsp; 54 views</span><span class="ground" data-zh="伊蒂哈德">Etihad Stadium</span></div><span class="jump" aria-hidden="true">↗</span></div>
-</a>
-</section>
-<div class="compare">
-<h2 id="picker" data-zh="对比同一位置，点击球场进入导览">Compare views, then pick a ground</h2>
-<nav aria-labelledby="picker">
-<button aria-pressed="true" data-zh="通道">Tunnel</button>
-<button aria-pressed="false" data-zh="看台">Stands</button>
-<button aria-pressed="false" data-zh="更衣室">Dressing room</button>
-<button aria-pressed="false" data-zh="场外">Outside</button>
-<button aria-pressed="false" data-zh="鸟瞰">Aerial</button>
-</nav></div>
-<span aria-live="polite" class="notice" id="announcement"></span>
-<footer><span data-zh="球迷独立制作的 3D 重建。建筑细节和阵容以本版模型为准。">Independent fan project. Architecture and shirt selections reflect this edition.</span><a id="lite" href="?lite=1" data-zh="使用轻量模式">Use gallery mode</a></footer>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="swipe" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M2 12h20"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="pitch" aria-hidden="true" viewBox="0 0 34 44"><rect x="2" y="2" width="30" height="40" rx="3"/><path d="M2 22h30M10 2v7h14V2M10 42v-7h14v7"/><circle cx="17" cy="22" r="5"/></svg>
+      <h1>Stadium Atlas</h1><span class="version">V2.0</span>
+    </div>
+    <div class="tools">
+      <a class="toggle" id="lite" href="?lite=1" aria-label="Use gallery mode" aria-pressed="false" role="button">
+        <svg class="still" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>
+        <svg class="live" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/></svg>
+        <span>Use gallery mode</span>
+      </a>
+      <button type="button" class="toggle" id="language" aria-label="切换到中文">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span>中文</span>
+      </button>
+    </div>
+  </header>
+  <div class="compare">
+    <h2 id="picker"><strong data-zh="四座球场">Four grounds</strong> <span data-zh="· 226 个机位">· 226 views</span></h2>
+    <nav aria-label="Compare views">
+      <button type="button" aria-pressed="true" data-view="tunnel">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V3h18v18M9 19v-9h6v9M3 3l6 7m12-7-6 7M3 21l6-2h6l6 2"/></svg>
+        <span data-zh="球员通道">Tunnel</span>
+      </button>
+      <button type="button" aria-pressed="false" data-view="stands">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V9h6v4h6v4h6v3H3ZM3 6V3l17 2"/></svg>
+        <span data-zh="看台">Stands</span>
+      </button>
+      <button type="button" aria-pressed="false" data-view="room">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 3a3.5 3.5 0 0 0 7 0l6.5 3.5-2 5-2.5-1V21h-11V10.5l-2.5 1-2-5Z"/></svg>
+        <span data-zh="更衣室">Dressing room</span>
+      </button>
+      <button type="button" aria-pressed="false" data-view="outside">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M4 21V7l8-4 8 4v14M9 21v-6h6v6M8 10h8"/></svg>
+        <span data-zh="场外">Outside</span>
+      </button>
+      <button type="button" aria-pressed="false" data-view="aerial">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 6-10 6L2 9Zm-10 12 10 6 10-6"/></svg>
+        <span data-zh="鸟瞰">Aerial</span>
+      </button>
+    </nav>
+  </div>
+  <section class="pair" aria-label="Stadium tours">
+    <a class="card" data-stadium="anfield" style="--color:#ff4261" href="anfield/#tunnel">
+      <img src="anfield/views/7.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="利物浦">Liverpool</span>
+        <span class="ground" data-zh="安菲尔德">Anfield</span>
+        <div class="metrics"><span data-zh="33 个机位">33 views</span><span data-zh="60 秒导览">1:00 tour</span></div>
+      </div>
+    </a>
+    <a class="card" data-stadium="etihad" style="--color:#78d5ff" href="etihad/#tunnel?lang=en">
+      <img src="etihad/views/14.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="曼城">Manchester City</span>
+        <span class="ground" data-zh="伊蒂哈德">Etihad Stadium</span>
+        <div class="metrics"><span data-zh="54 个机位">54 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
+      </div>
+    </a>
+    <a class="card" data-stadium="stamford-bridge" style="--color:#5782ff" href="stamford-bridge/#tunnel">
+      <img src="atlas/stamford-bridge-tunnel.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="new" data-zh="新增">New</span>
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="切尔西">Chelsea</span>
+        <span class="ground" data-zh="斯坦福桥">Stamford Bridge</span>
+        <div class="metrics"><span data-zh="69 个机位">69 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
+      </div>
+    </a>
+    <a class="card" data-stadium="old-trafford" style="--color:#ff443b" href="old-trafford/#tunnel">
+      <img src="atlas/old-trafford-tunnel.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="new" data-zh="新增">New</span>
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="曼联">Manchester United</span>
+        <span class="ground" data-zh="老特拉福德">Old Trafford</span>
+        <div class="metrics"><span data-zh="70 个机位">70 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
+      </div>
+    </a>
+  </section>
+  <span aria-live="polite" class="notice" id="announcement"></span>
+  <footer>
+    <p class="tip touch"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#swipe"/></svg><span data-zh="左右滑动切换视角，轻点球场进入导览。">Swipe to compare. Tap a stadium to enter.</span></p>
+    <p class="tip desktop"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg><span data-zh="切换视角对比四座球场，点击球场进入导览。">Choose a view, then select a stadium to enter.</span></p>
+    <p data-zh="球迷独立制作 · 使用 6.3 Astra 建模">Independent fan project · Modelled with 6.3 Astra</p>
+  </footer>
 </main>
 <script>
-const pairs = [
-  [[7, 'tunnel'], [14, 'tunnel']],
-  [[15, 'kop'], [24, 'floodlights']],
-  [[5, 'room'], [10, 'dressing-room']],
-  [[2, 'shankly'], [2, 'kompany']],
-  [[0, 'aerial'], [0, 'stadium']]
-]
-const cards = [...document.querySelectorAll('.card')]
-const tabs = [...document.querySelectorAll('nav button')]
-const change = document.querySelector('#language')
-const mode = document.querySelector('#lite')
-const url = new URL(location.href)
-let zh = url.searchParams.get('lang') === 'zh'
-let lite = url.searchParams.get('lite') === '1'
-let current = Math.max(0, ['tunnel','stands','room','outside','aerial'].indexOf(url.hash.substring(1)))
-const translated = [...document.querySelectorAll('[data-zh]')]
-translated.forEach(e=>e.dataset.en=e.textContent)
-function refresh() {
-  document.documentElement.lang = zh ? 'zh-CN' : 'en'
-  change.textContent = zh ? 'EN' : '中文'
-  change.setAttribute('aria-label',zh?'Switch to English':'切换到中文')
-  document.querySelector('.pair').setAttribute('aria-label',zh?'球场导览':'Stadium tours')
-  translated.forEach(e=>e.textContent=e.dataset[zh?'zh':'en'])
-  if(lite) mode.textContent=zh?'使用 3D 模式':'Use 3D mode'
-  tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===current)))
-  url.hash = ['tunnel','stands','room','outside','aerial'][current]
-  if (zh) url.searchParams.set('lang','zh'); else url.searchParams.delete('lang')
-  if (lite) url.searchParams.set('lite','1'); else url.searchParams.delete('lite')
-  if(location.protocol !== 'file:') history.replaceState(null,'',url)
-  const toggle=new URL(url)
-  if(lite)toggle.searchParams.delete('lite'); else toggle.searchParams.set('lite','1')
-  mode.href=toggle.href
-  cards.forEach((el,i)=>{
-    const [id,slug]=pairs[current][i], dir=i?'etihad/':'anfield/'
-    el.querySelector('img').src=dir+'views/'+id+'.webp'
-    const target = new URL(dir,location.href)
-    if(lite) target.searchParams.set('lite','1')
-    if(!i&&zh) target.searchParams.set('lang','zh')
-    target.hash=slug+(i?'?lang='+(zh?'zh':'en'):'')
-    el.href=target.href
+  // New stadiums share the atlas scene keys. The original two have their own bookmarks.
+  const routes = {
+    anfield: {
+      tunnel: [7,'tunnel'], stands: [15,'kop'], room: [5,'room'],
+      outside: [2,'shankly'], aerial: [0,'aerial']
+    },
+    etihad: {
+      tunnel: [14,'tunnel'], stands: [24,'floodlights'], room: [10,'dressing-room'],
+      outside: [2,'kompany'], aerial: [0,'stadium']
+    }
+  }
+  const pair = document.querySelector('.pair')
+  const cards = [...pair.querySelectorAll('.card')]
+  const tabs = [...document.querySelectorAll('nav button')]
+  const scenes = tabs.map(tab => tab.dataset.view)
+  const translated = [...document.querySelectorAll('[data-zh]')]
+  const language = document.getElementById('language')
+  const mode = document.getElementById('lite')
+  const announcement = document.getElementById('announcement')
+  let zh, lite, current
+
+  translated.forEach(el => el.dataset.en = el.textContent)
+  cards.forEach(card => {
+    const img = card.querySelector('img')
+    img.addEventListener('error', () => {
+      const fallback = card.dataset.stadium + '-view.jpg'
+      if (img.getAttribute('src') !== fallback) img.src = fallback
+    })
   })
-  document.getElementById('announcement').textContent=tabs[current].textContent
-}
-tabs.forEach((tab,i)=>tab.onclick=()=>{current=i;refresh()})
-mode.onclick=e=>{e.preventDefault();lite=!lite;refresh()}
-change.onclick=()=>{zh=!zh;refresh()}
-refresh()
+
+  function setCard(card, scene) {
+    const slug = card.dataset.stadium
+    const [id, bookmark] = routes[slug]?.[scene] || [null, scene]
+    const src = id === null ? 'atlas/' + slug + '-' + scene + '.webp' : slug + '/views/' + id + '.webp'
+    const img = card.querySelector('img')
+    if (img.getAttribute('src') !== src) img.src = src
+    const target = new URL(slug + '/', location.href)
+    if (lite) target.searchParams.set('lite', '1')
+    if (slug === 'etihad') {
+      target.hash = bookmark + '?lang=' + (zh ? 'zh' : 'en')
+    } else {
+      if (zh) target.searchParams.set('lang', 'zh')
+      target.hash = bookmark
+    }
+    card.href = target.href
+  }
+
+  function refresh() {
+    const scene = scenes[current]
+    document.documentElement.lang = zh ? 'zh-CN' : 'en'
+    language.querySelector('span').textContent = zh ? 'EN' : '中文'
+    language.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文')
+    pair.setAttribute('aria-label', zh ? '球场导览' : 'Stadium tours')
+    document.querySelector('nav').setAttribute('aria-label', zh ? '对比四座球场的相同视角' : 'Compare views across all four grounds')
+    translated.forEach(el => el.textContent = el.dataset[zh ? 'zh' : 'en'])
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)))
+
+    const url = new URL(location.href)
+    url.hash = scene
+    if (zh) url.searchParams.set('lang','zh')
+    else url.searchParams.delete('lang')
+    if (lite) url.searchParams.set('lite','1')
+    else url.searchParams.delete('lite')
+    if (location.protocol !== 'file:' && location.href !== url.href) history.replaceState(null, '', url)
+
+    const action = lite ? (zh ? '使用 3D 模式' : 'Use 3D mode') : (zh ? '使用轻量模式' : 'Use gallery mode')
+    mode.querySelector('span').textContent = action
+    mode.title = action
+    mode.setAttribute('aria-label', action)
+    mode.setAttribute('aria-pressed', String(lite))
+    if (lite) url.searchParams.delete('lite')
+    else url.searchParams.set('lite','1')
+    mode.href = url.href
+    cards.forEach(card => setCard(card, scene))
+    announcement.textContent = tabs[current].textContent.trim() + ' · ' + (lite ? (zh ? '轻量模式' : 'Gallery mode') : '3D')
+  }
+
+  function fromURL() {
+    const url = new URL(location.href)
+    zh = url.searchParams.get('lang') === 'zh'
+    lite = url.searchParams.get('lite') === '1'
+    current = Math.max(0, scenes.indexOf(url.hash.slice(1)))
+    refresh()
+  }
+  function select(index) {
+    current = (index + tabs.length) % tabs.length
+    refresh()
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i))
+    tab.addEventListener('keydown', event => {
+      const dest = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1}[event.key]
+      if (dest === undefined) return
+      event.preventDefault()
+      select(dest)
+      tabs[current].focus()
+    })
+  })
+  mode.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    event.preventDefault()
+    lite = !lite
+    refresh()
+  })
+  mode.addEventListener('keydown', event => {
+    if (event.key === ' ') {
+      event.preventDefault()
+      mode.click()
+    }
+  })
+  language.addEventListener('click', () => {
+    zh = !zh
+    refresh()
+  })
+
+  // Let the browser own vertical scrolling and pinch zoom. A swipe must not open a tour.
+  let start = null
+  pair.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null
+  }, {passive:true})
+  pair.addEventListener('touchcancel', () => start = null, {passive:true})
+  pair.addEventListener('touchend', event => {
+    const end = event.changedTouches[0]
+    if (!start || !end || end.identifier !== start.identifier) return
+    const dx = end.clientX - start.clientX
+    const dy = end.clientY - start.clientY
+    start = null
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    if (event.cancelable) event.preventDefault()
+    select(current + (dx < 0 ? 1 : -1))
+  }, {passive:false})
+  window.addEventListener('hashchange', fromURL)
+  window.addEventListener('popstate', fromURL)
+  fromURL()
 </script>
 </body>
 </html>
