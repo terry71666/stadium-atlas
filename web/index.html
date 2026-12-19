@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090f14">
-<meta name="description" content="Compare five perspectives across Anfield, the Etihad, Stamford Bridge and Old Trafford. Step into 226 views in four interactive 3D football stadium tours built with 6.3 Astra.">
+<meta name="description" content="Compare five perspectives across Anfield, the Etihad, Stamford Bridge, Old Trafford, Emirates Stadium and Tottenham Hotspur Stadium. Step into 366 views in six interactive 3D football stadium tours built with 6.3 Astra.">
 <meta name="referrer" content="no-referrer">
-<meta property="og:image" content="cover.jpg">
-<title>Stadium Atlas 2.0 · Anfield, Etihad Stadium, Stamford Bridge &amp; Old Trafford</title>
+<meta property="og:image" content="atlas/big-six.jpg">
+<title>Stadium Atlas · Six Premier League grounds in 3D</title>
 <link rel="preload" href="anfield/anton.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Anton;src:url(anfield/anton.woff2) format('woff2');font-display:swap}
@@ -64,9 +64,10 @@ nav button[aria-pressed=true]{color:#12200d;background:var(--lime)}
 .pair{
   flex:auto;
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:var(--gap);
-  min-height:clamp(340px,34vw,540px);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  min-height:clamp(470px,37vw,680px);
   max-height:min(58vw,1040px);
   touch-action:pan-y pinch-zoom;
 }
@@ -81,7 +82,7 @@ nav button[aria-pressed=true]{color:#12200d;background:var(--lime)}
   touch-action:pan-y pinch-zoom;
   user-select:none;
   -webkit-user-select:none;
-  --inset:clamp(13px,1.55vw,30px);
+  --inset:clamp(13px,1.28vw,24px);
 }
 .card img,.card::before,.card::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .card img{object-fit:cover;z-index:-2;object-position:center center}
@@ -94,7 +95,7 @@ nav button[aria-pressed=true]{color:#12200d;background:var(--lime)}
 .caption{padding:0 var(--inset) calc(var(--inset) + 3px);width:100%;text-shadow:0 2px 10px #0009}
 .city{gap:8px;line-height:1.25;font-weight:700;font-size:clamp(.67rem,.84vw,.875rem);text-transform:uppercase;letter-spacing:.1em}
 .city::before{content:"";width:1.15em;height:.72em;background:var(--color);border-radius:1px;transform:skewX(-14deg)}
-.ground{display:block;margin:.19em 0 .31em;line-height:1.15;font-size:min(2.85vw,3.4rem);letter-spacing:-.02em}
+.ground{display:block;margin:.19em 0 .31em;line-height:1.15;font-size:min(2.6vw,3.15rem);letter-spacing:-.02em}
 .metrics{color:#d3dee4;font-size:clamp(.79rem,.95vw,1rem);gap:.65em;font-variant-numeric:tabular-nums}
 .metrics span+span::before{content:"";display:inline-block;vertical-align:middle;width:3px;height:3px;border-radius:50%;background:currentColor;margin-right:.65em}
 footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.855rem;color:var(--muted);line-height:1.4}
@@ -120,7 +121,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   h2{text-align:center}
   nav{justify-content:center}
   nav button{padding:0 14px}
-  .pair{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;min-height:510px;max-height:1320px}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:688px;max-height:1320px}
   .ground{font-size:5vw}
   .card{--inset:18px}
   .city{font-size:.77rem}
@@ -149,7 +150,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   .city{font-size:clamp(.575rem,2.55vw,.78rem);letter-spacing:.05em;gap:.52em}
   .ground{font-size:5.65vw;margin:.21em 0 .32em}
   .metrics{font-size:clamp(.655rem,2.75vw,.8rem)}
-  .pair{min-height:clamp(368px,53svh,535px);max-height:150vw}
+  .pair{min-height:clamp(486px,58svh,645px);max-height:183vw}
   footer{padding:12px 0 0;gap:6px;font-size:.67rem}
   .tip{font-size:.8rem;gap:6px}
   .tip svg{width:18px;height:18px}
@@ -163,7 +164,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   main{padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
   .compare{padding:6px 0;gap:6px}
   header{padding:0 0 5px}
-  .pair{min-height:340px}
+  .pair{min-height:447px}
   .card{--inset:9px}
   .caption{padding-bottom:10px}
   footer{gap:4px;padding-top:8px;font-size:.62rem}
@@ -179,15 +180,49 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   .compare{padding:5px 0}
   nav{width:100%}
   nav button{flex-direction:row;gap:6px;padding:0 8px;font-size:.75rem;min-height:39px}
-  .pair{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;min-height:190px}
+  .pair{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:244px}
   .card{--inset:9px}
   .jump{width:28px;height:28px}
   .new{padding:4px 5px;font-size:.57rem}
   .ground{font-size:2.65vw}
   .city{font-size:min(.58rem,1.48vw);letter-spacing:.025em;gap:5px}
   .metrics{font-size:.64rem}
-  footer{flex-direction:row;padding:6px 0 0;font-size:.62rem}
+  footer{flex-direction:row;padding:6px 0 0;font-size:.62rem} #lite,#language{min-height:34px}
   .tip{font-size:.68rem;gap:5px}
+}
+/* Six stadiums, with room for all three words on a narrow card. */
+:lang(en) [data-stadium="tottenham-hotspur"] .ground{font-size:min(2.33vw,2.74rem);letter-spacing:-.032em}
+@media(max-width:990px){
+ :lang(en) [data-stadium="tottenham-hotspur"] .ground{font-size:3.39vw}
+}
+@media(max-width:670px){
+ :lang(en) [data-stadium="tottenham-hotspur"] .ground{font-size:4.55vw;line-height:1.08;text-wrap:balance}
+ .city{font-size:clamp(.56rem,2.4vw,.76rem)}
+ .version{letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:365px){
+ .version{display:none}
+ .metrics{font-size:.62rem;gap:.5em}
+ .metrics span+span::before{margin-right:.5em}
+ .city{letter-spacing:.025em}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .pair{max-height:none}
+ .caption{padding-bottom:8px}
+ .ground{font-size:min(2.6vw,23px)}
+ :lang(en) [data-stadium="tottenham-hotspur"] .ground{font-size:min(2.31vw,20px)}
+ .card{--inset:8px}
+ .new{font-size:9px;padding:3px 5px}
+ .jump{width:24px;height:24px}
+ .compare nav{gap:2px}
+}
+@media(max-height:550px) and (orientation:landscape) and (max-width:670px){
+ nav button{padding:4px;gap:4px;min-height:34px;font-size:.68rem}
+ .version{display:none}
+ .metrics{font-size:.6rem}
+ .city{font-size:.56rem}
+ .pair{min-height:224px}
+ :lang(en) [data-stadium="tottenham-hotspur"] .ground{font-size:2.34vw}
 }
 </style>
 
@@ -201,7 +236,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   <header>
     <div class="brand">
       <svg class="pitch" aria-hidden="true" viewBox="0 0 34 44"><rect x="2" y="2" width="30" height="40" rx="3"/><path d="M2 22h30M10 2v7h14V2M10 42v-7h14v7"/><circle cx="17" cy="22" r="5"/></svg>
-      <h1>Stadium Atlas</h1><span class="version">V2.0</span>
+      <h1>Stadium Atlas</h1><span class="version">BIG SIX</span>
     </div>
     <div class="tools">
       <a class="toggle" id="lite" href="?lite=1" aria-label="Use gallery mode" aria-pressed="false" role="button">
@@ -216,7 +251,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
     </div>
   </header>
   <div class="compare">
-    <h2 id="picker"><strong data-zh="四座球场">Four grounds</strong> <span data-zh="· 226 个机位">· 226 views</span></h2>
+    <h2 id="picker"><strong data-zh="六座球场">Six grounds</strong> <span data-zh="· 366 个机位">· 366 views</span></h2>
     <nav aria-label="Compare views">
       <button type="button" aria-pressed="true" data-view="tunnel">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V3h18v18M9 19v-9h6v9M3 3l6 7m12-7-6 7M3 21l6-2h6l6 2"/></svg>
@@ -242,7 +277,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   </div>
   <section class="pair" aria-label="Stadium tours">
     <a class="card" data-stadium="anfield" style="--color:#ff4261" href="anfield/#tunnel">
-      <img src="anfield/views/7.webp" alt="" fetchpriority="high" draggable="false">
+      <img data-default="anfield/views/7.webp" alt="" fetchpriority="high" draggable="false">
       <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
       <div class="caption">
         <span class="city" data-zh="利物浦">Liverpool</span>
@@ -251,7 +286,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
       </div>
     </a>
     <a class="card" data-stadium="etihad" style="--color:#78d5ff" href="etihad/#tunnel?lang=en">
-      <img src="etihad/views/14.webp" alt="" fetchpriority="high" draggable="false">
+      <img data-default="etihad/views/14.webp" alt="" fetchpriority="high" draggable="false">
       <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
       <div class="caption">
         <span class="city" data-zh="曼城">Manchester City</span>
@@ -260,8 +295,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
       </div>
     </a>
     <a class="card" data-stadium="stamford-bridge" style="--color:#5782ff" href="stamford-bridge/#tunnel">
-      <img src="atlas/stamford-bridge-tunnel.webp" alt="" fetchpriority="high" draggable="false">
-      <span class="new" data-zh="新增">New</span>
+      <img data-default="atlas/stamford-bridge-tunnel.webp" alt="" fetchpriority="high" draggable="false">
       <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
       <div class="caption">
         <span class="city" data-zh="切尔西">Chelsea</span>
@@ -270,8 +304,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
       </div>
     </a>
     <a class="card" data-stadium="old-trafford" style="--color:#ff443b" href="old-trafford/#tunnel">
-      <img src="atlas/old-trafford-tunnel.webp" alt="" fetchpriority="high" draggable="false">
-      <span class="new" data-zh="新增">New</span>
+      <img data-default="atlas/old-trafford-tunnel.webp" alt="" fetchpriority="high" draggable="false">
       <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
       <div class="caption">
         <span class="city" data-zh="曼联">Manchester United</span>
@@ -279,11 +312,31 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
         <div class="metrics"><span data-zh="70 个机位">70 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
       </div>
     </a>
+    <a class="card" data-stadium="emirates" style="--color:#ff4053" href="emirates/#tunnel">
+      <img data-default="atlas/emirates-tunnel.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="new" data-zh="新增">New</span>
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="阿森纳">Arsenal</span>
+        <span class="ground" data-zh="酋长球场">Emirates Stadium</span>
+        <div class="metrics"><span data-zh="70 个机位">70 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
+      </div>
+    </a>
+    <a class="card" data-stadium="tottenham-hotspur" style="--color:#eff6ff" href="tottenham-hotspur/#tunnel">
+      <img data-default="atlas/tottenham-hotspur-tunnel.webp" alt="" fetchpriority="high" draggable="false">
+      <span class="new" data-zh="新增">New</span>
+      <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+      <div class="caption">
+        <span class="city" data-zh="托特纳姆热刺">Tottenham Hotspur</span>
+        <span class="ground" data-zh="热刺球场">Tottenham Hotspur Stadium</span>
+        <div class="metrics"><span data-zh="70 个机位">70 views</span><span data-zh="90 秒导览">1:30 tour</span></div>
+      </div>
+    </a>
   </section>
   <span aria-live="polite" class="notice" id="announcement"></span>
   <footer>
     <p class="tip touch"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#swipe"/></svg><span data-zh="左右滑动切换视角，轻点球场进入导览。">Swipe to compare. Tap a stadium to enter.</span></p>
-    <p class="tip desktop"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg><span data-zh="切换视角对比四座球场，点击球场进入导览。">Choose a view, then select a stadium to enter.</span></p>
+    <p class="tip desktop"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg><span data-zh="切换视角对比六座球场，点击球场进入导览。">Choose a view, then select a stadium to enter.</span></p>
     <p data-zh="球迷独立制作 · 使用 6.3 Astra 建模">Independent fan project · Modelled with 6.3 Astra</p>
   </footer>
 </main>
@@ -313,6 +366,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
   cards.forEach(card => {
     const img = card.querySelector('img')
     img.addEventListener('error', () => {
+      if(!img.complete || img.naturalWidth || !img.getAttribute('src'))return
       const fallback = card.dataset.stadium + '-view.jpg'
       if (img.getAttribute('src') !== fallback) img.src = fallback
     })
@@ -341,7 +395,7 @@ footer{gap:16px;padding:clamp(16px,2.6vh,30px) 0 clamp(2px,1vh,12px);font-size:.
     language.querySelector('span').textContent = zh ? 'EN' : '中文'
     language.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文')
     pair.setAttribute('aria-label', zh ? '球场导览' : 'Stadium tours')
-    document.querySelector('nav').setAttribute('aria-label', zh ? '对比四座球场的相同视角' : 'Compare views across all four grounds')
+    document.querySelector('nav').setAttribute('aria-label', zh ? '对比六座球场的相同视角' : 'Compare views across all six grounds')
     translated.forEach(el => el.textContent = el.dataset[zh ? 'zh' : 'en'])
     tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)))
 
